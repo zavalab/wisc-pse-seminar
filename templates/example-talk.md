@@ -5,7 +5,7 @@ semester: Spring 2027
 speaker: Example Speaker
 affiliation: Example University
 speaker_url: ""
-photo: ""
+photo: example-speaker.svg   # preview only
 title: "[Example] Bayesian optimization for closed-loop experimental design"
 type: Research talk
 speaker_type: External
