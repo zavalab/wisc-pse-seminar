@@ -8,7 +8,6 @@
     <div class="row-body">
       {%- if tp_tba %}
       <p class="row-speaker">Speaker to be announced</p>
-      <p class="row-title muted">Friday, {{ tp.date | date: "%B %-d" }} · {{ site.when_time }}</p>
       {%- else %}
       <p class="row-speaker">{{ tp_speaker }}{% if tp.affiliation and tp.affiliation != "" %} <span class="row-aff">· {{ tp.affiliation }}</span>{% endif %}</p>
       <p class="row-title">{{ tp_title | default: "Title to be announced" }}</p>
