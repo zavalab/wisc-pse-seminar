@@ -10,6 +10,7 @@
   --accent-ink: #ffffff;
   --accent-soft: #fbe9e9;
   --focus: #1f5fbf;
+  --control-border: #8c8282;   /* 3:1+ against --bg and --surface */
 
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -20,7 +21,7 @@
   --step-1: 1.25rem;
   --step-2: 1.6rem;
   --step-3: 2.2rem;
-  --step-4: clamp(2.4rem, 5.5vw, 3.6rem);
+  --step-4: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
 
   --radius: 6px;
   --maxw: 72rem;
@@ -29,12 +30,14 @@
   :root:not([data-theme="light"]) {
     --bg: #141112; --surface: #1e1a1b; --fg: #eee8e7; --muted: #a69b9a; --line: #342d2e;
     --accent: #f2575c; --accent-ink: #1a0506; --accent-soft: #3a1c1e; --focus: #8ab4ff;
+    --control-border: #776c6c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #141112; --surface: #1e1a1b; --fg: #eee8e7; --muted: #a69b9a; --line: #342d2e;
   --accent: #f2575c; --accent-ink: #1a0506; --accent-soft: #3a1c1e; --focus: #8ab4ff;
+  --control-border: #776c6c;
   color-scheme: dark;
 }
 
@@ -47,6 +50,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.6;
+  font-size-adjust: from-font;
 }
 img { max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -57,9 +61,11 @@ h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.01em; }
 h2 { font-size: var(--step-2); font-weight: 700; }
 h3 { font-size: var(--step-1); font-weight: 700; }
 p { margin: 0; }
+p, li { text-wrap: pretty; }
+:target { scroll-margin-top: 5rem; }
 .muted { color: var(--muted); }
 .mono, .mono-small { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.mono-small { font-size: var(--step--1); word-break: break-all; }
+.mono-small { font-size: var(--step--1); overflow-wrap: anywhere; }
 .eyebrow {
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
@@ -81,14 +87,14 @@ p { margin: 0; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
   min-height: 2.6rem; padding: 0.45rem 1.05rem;
-  border: 1px solid var(--line); border-radius: var(--radius);
+  border: 1px solid var(--control-border); border-radius: var(--radius);
   background: var(--bg); color: var(--fg);
   font: 600 0.95rem/1.2 var(--font-body); text-decoration: none; white-space: nowrap;
   transition: border-color .15s, background-color .15s;
 }
 .btn:hover { border-color: var(--fg); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--fg)); border-color: transparent; }
+.btn-primary:hover { background: color-mix(in oklab, var(--accent) 86%, var(--fg)); border-color: transparent; }
 
 /* Header */
 .site-header {
@@ -192,6 +198,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .badge-accent { color: var(--accent); border-color: currentColor; }
 .badge-past { background: var(--surface); }
+.badge-next { color: var(--accent); border-color: currentColor; }
 
 /* Subscribe band */
 .subscribe { margin-top: clamp(2.5rem, 6vw, 4rem); background: var(--surface); border-top: 1px solid var(--line); }
@@ -208,7 +215,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .crumbs { font-size: var(--step--1); color: var(--muted); margin-bottom: 1.5rem; }
 .crumbs a { color: var(--muted); }
 .talk-head { display: grid; gap: 0.9rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
-.talk-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); max-width: 22ch; }
+.talk-head h1 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); max-width: 22ch; }
 .talk-grid { display: grid; gap: 2.5rem; padding-top: 2rem; }
 @media (min-width: 880px) { .talk-grid { grid-template-columns: minmax(0, 1fr) 19rem; gap: 4rem; } }
 .talk-main { display: grid; gap: 2rem; align-content: start; min-width: 0; }
@@ -253,3 +260,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .small { font-size: var(--step--1); }
 .feature-tz { font-size: var(--step--1); }
 .zoom-link { overflow-wrap: anywhere; }
+
+@media (forced-colors: active) {
+  .feature, .subscribe { border: 1px solid CanvasText; }
+  .btn { border-color: ButtonText; }
+  .badge { border-color: CanvasText; }
+}

@@ -21,7 +21,11 @@
     var rows = Array.prototype.slice.call(list.querySelectorAll(".talk-row[data-date]"));
     var next = rows.filter(function (r) { return r.dataset.date >= today; })
                    .sort(function (a, b) { return a.dataset.date < b.dataset.date ? -1 : 1; })[0];
-    if (next) next.classList.add("is-next");
+    if (next) {
+      next.classList.add("is-next");
+      var nb = next.querySelector("[data-next-badge]");
+      if (nb) nb.hidden = false;
+    }
   });
 
   // Talk page: show the Past badge.

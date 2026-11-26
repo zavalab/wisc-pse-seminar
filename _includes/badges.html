@@ -2,5 +2,6 @@
   {%- if tp.type and tp.type != "" and tp.type != "Research talk" %}<li class="badge badge-accent">{{ tp.type }}</li>{% endif -%}
   {%- if tp.speaker_type and tp.speaker_type != "" %}<li class="badge">{{ tp.speaker_type }}</li>{% endif -%}
   {%- unless tp_tba %}{% if tp.mode and tp.mode != "" %}<li class="badge">{{ tp.mode }}</li>{% endif %}{% endunless -%}
+  <li class="badge badge-next" data-next-badge hidden>Next</li>
   <li class="badge badge-past" data-past-badge hidden>Past</li>
 </ul>
