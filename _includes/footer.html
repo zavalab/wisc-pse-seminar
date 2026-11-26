@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <p class="footer-title">{{ site.title }}</p>
+      <p>{{ site.when }}<br>{{ site.room }} and Zoom</p>
+      <p>Chemical &amp; Biological Engineering<br>University of Wisconsin–Madison</p>
+    </div>
+    <div>
+      <p class="footer-label">Links</p>
+      <ul class="footer-links">
+        <li><a href="{{ site.mailing_list_url }}">Mailing list</a></li>
+        <li><a href="{{ site.zoom_url }}">Zoom</a></li>
+        <li><a href="{{ '/calendar.ics' | relative_url }}">Calendar (.ics)</a></li>
+        <li><a href="{{ site.box_url }}">Slides &amp; flyers (Box)</a></li>
+        <li><a href="{{ site.department_url }}">UW–Madison CBE</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-label">Contact</p>
+      <p class="mono-small">{{ site.contact_email }}</p>
+      <p class="footer-label">Organizers</p>
+      <ul class="footer-links">{% for p in site.data.people.organizers %}<li>{% if p.url != "" %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="wrap footer-meta">
+    <span>Last updated {{ site.time | date: "%b %-d, %Y" }}</span>
+  </div>
+</footer>

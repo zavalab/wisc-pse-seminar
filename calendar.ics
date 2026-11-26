@@ -1,0 +1,45 @@
+---
+layout: null
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wisc-PSE Seminar Series//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:{{ site.title }}
+X-WR-TIMEZONE:{{ site.timezone }}
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+{%- assign st = site.start_time | remove: ":" | append: "00" -%}
+{%- assign et = site.end_time | remove: ":" | append: "00" -%}
+{%- assign talks = site.talks | sort: "date" -%}
+{%- for t in talks %}
+{%- assign speaker = t.speaker | strip -%}
+{%- assign title = t.title | strip %}
+BEGIN:VEVENT
+UID:{{ t.date | date: "%Y%m%d" }}@{{ site.url | remove: "https://" | remove: "http://" }}
+DTSTAMP:{{ site.time | date_to_xmlschema | slice: 0, 19 | remove: "-" | remove: ":" }}
+DTSTART;TZID=America/Chicago:{{ t.date | date: "%Y%m%d" }}T{{ st }}
+DTEND;TZID=America/Chicago:{{ t.date | date: "%Y%m%d" }}T{{ et }}
+SUMMARY:Wisc-PSE Seminar{% if speaker != "" %}: {{ speaker }}{% endif %}
+DESCRIPTION:{% if title != "" %}{{ title | replace: ",", "\," | replace: ";", "\;" }}\n{% endif %}Zoom: {{ t.zoom | default: site.zoom_url }}\n{{ site.url }}{{ site.baseurl }}{{ t.url }}
+LOCATION:{{ site.room | replace: ",", "\," }} and Zoom ({{ site.zoom_url }})
+URL:{{ site.url }}{{ site.baseurl }}{{ t.url }}
+END:VEVENT
+{%- endfor %}
+END:VCALENDAR

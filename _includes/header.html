@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}">
+      <span class="wm-strong">Wisc‑PSE</span>
+      <span class="wm-light">Seminar Series</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/schedule.html' | relative_url }}"{% if page.url == "/schedule.html" or page.collection == "talks" %} aria-current="page"{% endif %}>Schedule</a>
+      <a href="{{ '/about.html' | relative_url }}"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>About</a>
+      <a class="nav-cta" href="{{ site.mailing_list_url }}">Subscribe</a>
+    </nav>
+  </div>
+</header>

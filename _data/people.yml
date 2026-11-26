@@ -1,0 +1,24 @@
+# Faculty and organizers shown on the About page and in the footer.
+# `url` is a group website, personal page or LinkedIn. Leave it "" to show plain text.
+
+faculty:
+  - name: Styliani Avraamidou
+    group: Avraamidou Research Group
+    url: "https://avraamidougroup.che.wisc.edu/"
+  - name: Joel Paulson
+    group: Paulson Group
+    url: "https://engineering.wisc.edu/directory/profile/joel-paulson"   # replace with the group website when available
+  - name: Victor Zavala
+    group: Scalable Systems Laboratory (Zavala Group)
+    url: "https://zavalab.engr.wisc.edu/"
+
+organizers:
+  - name: Kyla Jones
+    group: Paulson Group
+    url: "https://www.linkedin.com/in/joneskyla/"
+  - name: Angan Mukherjee
+    group: Zavala Group
+    url: "https://sites.google.com/a/mix.wvu.edu/pse-deb/alumni/angan-mukherjee"
+  - name: Jiayang Ren
+    group: Avraamidou and Zavala Groups
+    url: "https://jiayang.site/"

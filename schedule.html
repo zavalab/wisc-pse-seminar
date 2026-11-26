@@ -1,0 +1,35 @@
+---
+title: Schedule
+description: Upcoming and past talks in the Wisc-PSE Seminar Series.
+---
+{%- assign all_talks = site.talks | sort: "date" | reverse -%}
+{%- assign semesters = all_talks | group_by: "semester" -%}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Schedule</p>
+    <h1>Talks</h1>
+    <p class="lede">{{ site.when }} ({{ site.when_other }}), {{ site.room }} and on Zoom. Select a talk for the abstract and speaker bio. Slides are posted to our <a href="{{ site.box_url }}">Box folder</a> when the speaker agrees.</p>
+    <p class="page-actions">
+      <a class="btn btn-primary" href="{{ site.mailing_list_url }}">Join the mailing list</a>
+      <a class="btn" href="{{ '/calendar.ics' | relative_url }}">Add all talks to your calendar</a>
+    </p>
+  </div>
+</section>
+
+{%- for sem in semesters %}
+{%- assign sem_talks = sem.items | sort: "date" %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ sem.name }}</h2>
+      <span class="section-count mono">{{ sem_talks.size }} seminars</span>
+    </div>
+    <ol class="talk-list">
+      {%- for t in sem_talks %}
+      {% include talk-row.html talk=t %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endfor %}

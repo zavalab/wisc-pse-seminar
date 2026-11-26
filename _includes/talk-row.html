@@ -1,0 +1,25 @@
+{%- include talk-parts.html talk=include.talk html=include.talk.content -%}
+<li class="talk-row{% if tp_tba %} is-tba{% endif %}" data-date="{{ tp_datekey }}">
+  <a class="talk-row-link" href="{{ tp.url | relative_url }}">
+    <time class="row-date" datetime="{{ tp_datekey }}">
+      <span class="row-mon">{{ tp.date | date: "%b" }}</span>
+      <span class="row-day">{{ tp.date | date: "%-d" }}</span>
+    </time>
+    <div class="row-body">
+      {%- if tp_tba %}
+      <p class="row-speaker">Speaker to be announced</p>
+      <p class="row-title muted">Friday, {{ tp.date | date: "%B %-d" }} · {{ site.when_time }}</p>
+      {%- else %}
+      <p class="row-speaker">{{ tp_speaker }}{% if tp.affiliation and tp.affiliation != "" %} <span class="row-aff">· {{ tp.affiliation }}</span>{% endif %}</p>
+      <p class="row-title">{{ tp_title | default: "Title to be announced" }}</p>
+      {%- endif %}
+    </div>
+    <div class="row-meta">{% include badges.html %}</div>
+  </a>
+  {%- if tp.slides and tp.slides != "" or tp.recording and tp.recording != "" %}
+  <p class="row-extra">
+    {% if tp.slides and tp.slides != "" %}<a href="{{ tp.slides }}">Slides</a>{% endif %}
+    {% if tp.recording and tp.recording != "" %}<a href="{{ tp.recording }}">Recording</a>{% endif %}
+  </p>
+  {%- endif %}
+</li>

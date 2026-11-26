@@ -1,0 +1,15 @@
+{%- comment -%}
+  Splits a talk into abstract / bio and sets helper variables.
+  Usage: {% include talk-parts.html talk=some_talk html=rendered_html %}
+{%- endcomment -%}
+{%- assign tp = include.talk -%}
+{%- assign tp_parts = include.html | split: '<h2 id="bio">Bio</h2>' -%}
+{%- assign tp_abstract = tp_parts[0] | strip -%}
+{%- assign tp_bio = tp_parts[1] | strip -%}
+{%- assign tp_abstract_text = tp_abstract | strip_html | strip -%}
+{%- assign tp_bio_text = tp_bio | strip_html | strip -%}
+{%- assign tp_speaker = tp.speaker | strip -%}
+{%- assign tp_title = tp.title | strip -%}
+{%- assign tp_datekey = tp.date | date: "%Y-%m-%d" -%}
+{%- if tp_speaker == "" -%}{%- assign tp_tba = true -%}{%- else -%}{%- assign tp_tba = false -%}{%- endif -%}
+{%- capture tp_initials -%}{%- assign words = tp_speaker | split: " " -%}{{ words.first | slice: 0 }}{% if words.size > 1 %}{{ words.last | slice: 0 }}{% endif %}{%- endcapture -%}

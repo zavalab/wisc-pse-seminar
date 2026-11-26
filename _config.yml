@@ -1,0 +1,69 @@
+# =====================================================================
+#  Wisc-PSE Seminar Series — site settings
+#  Most things you will ever need to change are in this file.
+#  After editing, commit; GitHub rebuilds the site in about a minute.
+# =====================================================================
+
+title: Wisc-PSE Seminar Series
+short_title: Wisc-PSE
+tagline: Process systems engineering seminars at UW–Madison
+description: >-
+  A lunchtime seminar series on process systems engineering, hosted by the
+  Avraamidou, Paulson and Zavala groups in Chemical & Biological Engineering
+  at the University of Wisconsin–Madison.
+
+# --- Web address -------------------------------------------------------
+# Organization site (repo named <org>.github.io):  url: https://<org>.github.io   baseurl: ""
+# Project site (any other repo name):              url: https://<user>.github.io  baseurl: "/<repo-name>"
+# Custom domain:                                   url: https://www.example.com   baseurl: ""
+url: "https://wisc-pse.github.io"
+baseurl: ""
+
+# --- Current semester --------------------------------------------------
+# Must match the `semester:` field of talks in _talks/. Shown on the home page.
+current_semester: Spring 2027
+
+# --- Logistics shown on the site --------------------------------------
+when: Fridays, 12:00–1:00 pm CT
+when_time: 12:00–1:00 pm CT
+# Other US time zones (fixed offsets from Central, correct all year):
+when_other: "1:00–2:00 pm ET · 11:00 am–12:00 pm MT · 10:00–11:00 am PT"
+where: CBE classroom (room TBA) and Zoom
+room: CBE classroom (room TBA)
+timezone: America/Chicago
+start_time: "12:00"
+end_time: "13:00"
+
+# --- Links (replace the placeholders when they exist) -----------------
+# Zoom link used for every seminar. A talk can override it with `zoom:` in its file.
+zoom_url: "https://example.com/zoom-placeholder"
+zoom_note: ""          # e.g. "Passcode: 123456" (optional)
+mailing_list_url: "https://example.com/subscribe-placeholder"
+box_url: "https://example.com/box-placeholder"
+contact_email: "wisc-pse-organizers@example.com"
+department_url: "https://engineering.wisc.edu/departments/chemical-biological-engineering/"
+
+# --- Build settings (normally no need to touch) -----------------------
+future: true        # publish talks dated in the future (needed for upcoming talks)
+collections:
+  talks:
+    output: true
+    permalink: /talks/:name.html
+
+defaults:
+  - scope: { path: "", type: talks }
+    values: { layout: talk }
+  - scope: { path: "" }
+    values: { layout: default }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - templates/
+  - vendor/

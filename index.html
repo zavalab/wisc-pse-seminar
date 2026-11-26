@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign all_talks = site.talks | sort: "date" -%}
+{%- assign semester_talks = all_talks | where: "semester", site.current_semester -%}
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <p class="eyebrow">UW–Madison · Chemical &amp; Biological Engineering</p>
+      <h1>{{ site.title }}</h1>
+      <p class="lede">
+        The Wisc-PSE Seminar Series is a biweekly seminar in process systems engineering
+        at the University of Wisconsin–Madison, hosted by the
+        {% for p in site.data.people.faculty %}{% if forloop.last %}and {% endif %}{% if p.url != "" %}<a href="{{ p.url }}">{{ p.name | split: " " | last }}</a>{% else %}{{ p.name | split: " " | last }}{% endif %}{% unless forloop.last %}{% if forloop.length > 2 %}, {% else %} {% endif %}{% endunless %}{% endfor %}
+        groups in the Department of Chemical and Biological Engineering.
+      </p>
+      <p>
+        The series features research by faculty, postdoctoral researchers and graduate students
+        from UW–Madison, other universities and industry, spanning optimization, control,
+        machine learning and data science for chemical and biological systems.
+        Seminars are open to all, in person and on Zoom.
+        <a href="{{ site.mailing_list_url }}">Join the mailing list</a> to receive announcements
+        with each talk's abstract and Zoom link.
+      </p>
+      <div class="intro-actions">
+        <a class="btn btn-primary" href="{{ site.mailing_list_url }}">Join the mailing list</a>
+        <a class="btn" href="{{ '/schedule.html' | relative_url }}">See the schedule</a>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>When</dt><dd>{{ site.when }}, every other week<br><span class="muted small">{{ site.when_other }}</span></dd></div>
+      <div><dt>Where</dt><dd>{{ site.room }}<br>and on <a href="{{ site.zoom_url }}">Zoom</a></dd></div>
+      <div><dt>Format</dt><dd>45-minute talk followed by 15 minutes of Q&amp;A</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {%- comment -%} Build-time pick of the next talk; main.js re-checks against today's date in the browser. {%- endcomment -%}
+    {%- assign next_found = false -%}
+    {%- for t in all_talks -%}
+      {%- assign tkey = t.date | date: "%Y-%m-%d" -%}
+      {%- if next_found == false and tkey >= today -%}
+        {%- include talk-feature.html talk=t -%}
+        {%- assign next_found = true -%}
+      {%- else -%}
+        {%- include talk-feature.html talk=t hidden=true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <p class="feature-none muted" data-feature-none{% if next_found %} hidden{% endif %}>
+      No upcoming seminars are scheduled yet. <a href="{{ site.mailing_list_url }}">Join the mailing list</a> to hear about the next semester.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ site.current_semester }}</h2>
+      <a class="section-link" href="{{ '/schedule.html' | relative_url }}">Full schedule →</a>
+    </div>
+    <ol class="talk-list">
+      {%- for t in semester_talks %}
+      {% include talk-row.html talk=t %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="subscribe">
+  <div class="wrap subscribe-inner">
+    <div>
+      <h2>Seminar announcements</h2>
+      <p>The mailing list receives one announcement before each seminar with the speaker, abstract, room and Zoom link.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ site.mailing_list_url }}">Join the mailing list</a>
+  </div>
+</section>

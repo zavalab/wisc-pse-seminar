@@ -1,0 +1,37 @@
+{%- include talk-parts.html talk=include.talk html=include.talk.content -%}
+{%- assign tp_zoom = tp.zoom | default: site.zoom_url -%}
+<article class="feature" data-feature="{{ tp_datekey }}"{% if include.hidden %} hidden{% endif %}>
+  <div class="feature-when">
+    <p class="eyebrow" data-feature-label>Next seminar</p>
+    <p class="feature-date">{{ tp.date | date: "%A, %B %-d" }}</p>
+    <p class="feature-time mono">{{ site.when_time }}</p>
+    <p class="feature-tz muted">{{ site.when_other }}</p>
+    <p class="feature-tz muted" data-localtime="{{ tp_datekey }}" hidden></p>
+    <p class="feature-where">{{ site.room }} and Zoom</p>
+  </div>
+  <div class="feature-main">
+    <div class="feature-speaker">
+      {% include avatar.html size="avatar-lg" %}
+      <div>
+        {%- if tp_tba %}
+        <p class="feature-name">Speaker to be announced</p>
+        <p class="muted">Details are posted here and sent to the mailing list about one week before each seminar.</p>
+        {%- else %}
+        <p class="feature-name">{% if tp.speaker_url and tp.speaker_url != "" %}<a href="{{ tp.speaker_url }}">{{ tp_speaker }}</a>{% else %}{{ tp_speaker }}{% endif %}</p>
+        <p class="muted">{{ tp.affiliation }}</p>
+        {%- endif %}
+      </div>
+    </div>
+    {%- unless tp_tba %}
+    <h3 class="feature-title"><a href="{{ tp.url | relative_url }}">{{ tp_title | default: "Title to be announced" }}</a></h3>
+    {%- if tp_abstract_text != "" %}
+    <p class="feature-abstract">{{ tp_abstract_text | truncatewords: 60 }}</p>
+    {%- endif %}
+    {%- endunless %}
+    <div class="feature-actions">
+      {%- unless tp_tba %}<a class="btn btn-primary" href="{{ tp.url | relative_url }}">Abstract &amp; bio</a>{% endunless %}
+      <a class="btn" href="{{ tp_zoom }}">Join on Zoom</a>
+      <a class="btn" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+    </div>
+  </div>
+</article>

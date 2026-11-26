@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- include talk-parts.html talk=page html=content -%}
+{%- assign tp_zoom = page.zoom | default: site.zoom_url -%}
+<article class="talk-page" data-date="{{ tp_datekey }}">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ '/schedule.html' | relative_url }}">Schedule</a> / {{ page.semester }}</p>
+
+    <header class="talk-head">
+      <p class="eyebrow">{{ page.type | default: "Research talk" }} · {{ page.date | date: "%A, %B %-d, %Y" }}</p>
+      <h1>{% if tp_tba %}Speaker to be announced{% else %}{{ tp_title | default: "Title to be announced" }}{% endif %}</h1>
+      {% include badges.html %}
+    </header>
+
+    <div class="talk-grid">
+      <div class="talk-main">
+        {%- unless tp_tba %}
+        <div class="talk-speaker">
+          {% include avatar.html size="avatar-lg" %}
+          <div>
+            <p class="feature-name">{% if page.speaker_url and page.speaker_url != "" %}<a href="{{ page.speaker_url }}">{{ tp_speaker }}</a>{% else %}{{ tp_speaker }}{% endif %}</p>
+            {% if page.affiliation and page.affiliation != "" %}<p class="muted">{{ page.affiliation }}</p>{% endif %}
+          </div>
+        </div>
+        {%- endunless %}
+
+        <section class="prose">
+          <h2>Abstract</h2>
+          {%- if tp_abstract_text != "" %}
+          {{ tp_abstract }}
+          {%- else %}
+          <p class="muted">The abstract will be posted about one week before the seminar.</p>
+          {%- endif %}
+        </section>
+
+        {%- if tp_bio_text != "" %}
+        <section class="prose">
+          <h2>About the speaker</h2>
+          {{ tp_bio }}
+        </section>
+        {%- endif %}
+      </div>
+
+      <aside class="talk-aside">
+        <dl class="facts facts-compact">
+          <div><dt>Date</dt><dd>{{ page.date | date: "%A, %B %-d, %Y" }}</dd></div>
+          <div><dt>Time</dt><dd>{{ site.when_time }}<br><span class="muted small">{{ site.when_other }}</span><br><span class="muted small" data-localtime="{{ tp_datekey }}" hidden></span></dd></div>
+          <div><dt>Room</dt><dd>{{ site.room }}</dd></div>
+          <div><dt>Zoom</dt><dd><a class="zoom-link" href="{{ tp_zoom }}">{{ tp_zoom | remove: "https://" }}</a>{% if site.zoom_note and site.zoom_note != "" %}<br><span class="muted small">{{ site.zoom_note }}</span>{% endif %}</dd></div>
+        </dl>
+        <div class="aside-actions">
+          <a class="btn btn-primary" href="{{ tp_zoom }}">Join on Zoom</a>
+          <a class="btn" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+          {%- if page.slides and page.slides != "" %}<a class="btn" href="{{ page.slides }}">Slides</a>{% endif %}
+          {%- if page.recording and page.recording != "" %}<a class="btn" href="{{ page.recording }}">Recording</a>{% endif %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
