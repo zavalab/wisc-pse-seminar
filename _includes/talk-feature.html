@@ -2,7 +2,7 @@
 {%- assign tp_zoom = tp.zoom | default: site.zoom_url -%}
 <article class="feature" data-feature="{{ tp_datekey }}"{% if include.hidden %} hidden{% endif %}>
   <div class="feature-when">
-    <p class="eyebrow" data-feature-label>Next seminar</p>
+    <p class="feature-label" data-feature-label>Next seminar</p>
     <p class="feature-date">{{ tp.date | date: "%A, %B %-d" }}</p>
     <p class="feature-time mono">{{ site.when_time }}</p>
     <p class="feature-tz muted">{{ site.when_other }}</p>
@@ -29,9 +29,9 @@
     {%- endif %}
     {%- endunless %}
     <div class="feature-actions">
-      {%- unless tp_tba %}<a class="btn btn-primary" href="{{ tp.url | relative_url }}">Abstract &amp; bio</a>{% endunless %}
-      <a class="btn" href="{{ tp_zoom }}">Join on Zoom</a>
-      <a class="btn" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+      <a class="btn btn-primary" href="{{ tp_zoom }}">Join on Zoom</a>
+      {%- unless tp_tba %}<a href="{{ tp.url | relative_url }}">Abstract and biography</a>{% endunless %}
+      <a href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
     </div>
   </div>
 </article>

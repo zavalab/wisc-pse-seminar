@@ -5,7 +5,6 @@ description: About the Wisc-PSE Seminar Series, its format and organizers.
 
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">About</p>
     <h1>{{ site.title }}</h1>
   </div>
 </section>

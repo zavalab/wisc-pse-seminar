@@ -1,7 +1,3 @@
-{%- if tp_tba -%}
-<div class="avatar avatar-tba {{ include.size }}" aria-hidden="true">?</div>
-{%- elsif tp.photo and tp.photo != "" -%}
+{%- if tp_tba == false and tp.photo and tp.photo != "" -%}
 <img class="avatar {{ include.size }}" src="{{ '/images/speakers/' | append: tp.photo | relative_url }}" alt="" width="72" height="72" loading="lazy">
-{%- else -%}
-<div class="avatar avatar-initials {{ include.size }}" aria-hidden="true">{{ tp_initials }}</div>
 {%- endif -%}

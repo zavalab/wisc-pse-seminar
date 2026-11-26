@@ -8,7 +8,7 @@ layout: default
     <p class="crumbs"><a href="{{ '/schedule.html' | relative_url }}">Schedule</a> / {{ page.semester }}</p>
 
     <header class="talk-head">
-      <p class="eyebrow">{{ page.type | default: "Research talk" }} · {{ page.date | date: "%A, %B %-d, %Y" }}</p>
+      <p class="talk-date">{{ page.date | date: "%A, %B %-d, %Y" }}{% if page.type == "Tutorial" %} · Tutorial{% endif %}</p>
       <h1>{% if tp_tba %}Speaker to be announced{% else %}{{ tp_title | default: "Title to be announced" }}{% endif %}</h1>
       {% include badges.html %}
     </header>
@@ -36,7 +36,7 @@ layout: default
 
         {%- if tp_bio_text != "" %}
         <section class="prose">
-          <h2>About the speaker</h2>
+          <h2>Biography</h2>
           {{ tp_bio }}
         </section>
         {%- endif %}
@@ -51,7 +51,7 @@ layout: default
         </dl>
         <div class="aside-actions">
           <a class="btn btn-primary" href="{{ tp_zoom }}">Join on Zoom</a>
-          <a class="btn" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+          <a href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
           {%- if page.slides and page.slides != "" %}<a class="btn" href="{{ page.slides }}">Slides</a>{% endif %}
           {%- if page.recording and page.recording != "" %}<a class="btn" href="{{ page.recording }}">Recording</a>{% endif %}
         </div>

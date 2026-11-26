@@ -8,7 +8,7 @@ layout: default
 <section class="intro">
   <div class="wrap intro-grid">
     <div class="intro-text">
-      <p class="eyebrow">UW–Madison · Chemical &amp; Biological Engineering</p>
+      <p class="dept">Department of Chemical and Biological Engineering, University of Wisconsin–Madison</p>
       <h1>{{ site.title }}</h1>
       <p class="lede">
         The Wisc-PSE Seminar Series is a biweekly seminar in process systems engineering
@@ -24,10 +24,6 @@ layout: default
         <a href="{{ site.mailing_list_url }}">Join the mailing list</a> to receive announcements
         with each talk's abstract and Zoom link.
       </p>
-      <div class="intro-actions">
-        <a class="btn btn-primary" href="{{ site.mailing_list_url }}">Join the mailing list</a>
-        <a class="btn" href="{{ '/schedule.html' | relative_url }}">See the schedule</a>
-      </div>
     </div>
 
     <dl class="facts">
@@ -61,22 +57,12 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <h2>{{ site.current_semester }}</h2>
-      <a class="section-link" href="{{ '/schedule.html' | relative_url }}">Full schedule →</a>
+      <a class="section-link" href="{{ '/schedule.html' | relative_url }}">Full schedule</a>
     </div>
     <ol class="talk-list">
       {%- for t in semester_talks %}
       {% include talk-row.html talk=t %}
       {%- endfor %}
     </ol>
-  </div>
-</section>
-
-<section class="subscribe">
-  <div class="wrap subscribe-inner">
-    <div>
-      <h2>Seminar announcements</h2>
-      <p>The mailing list receives one announcement before each seminar with the speaker, abstract, room and Zoom link.</p>
-    </div>
-    <a class="btn btn-primary" href="{{ site.mailing_list_url }}">Join the mailing list</a>
   </div>
 </section>
