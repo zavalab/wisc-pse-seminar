@@ -10,25 +10,21 @@ layout: default
     <div class="intro-text">
       <h1>{{ site.title }}</h1>
       <p class="lede">
-        The Wisc-PSE Seminar Series is a biweekly seminar in process systems engineering
-        at the University of Wisconsin–Madison, hosted by the
+        A seminar series on process systems engineering at UW–Madison, hosted by the
         {% for p in site.data.people.faculty %}{% if forloop.last %}and {% endif %}{% if p.url != "" %}<a href="{{ p.url }}">{{ p.name | split: " " | last }}</a>{% else %}{{ p.name | split: " " | last }}{% endif %}{% unless forloop.last %}{% if forloop.length > 2 %}, {% else %} {% endif %}{% endunless %}{% endfor %}
-        groups in the Department of Chemical and Biological Engineering.
+        groups in Chemical and Biological Engineering.
       </p>
       <p>
-        The series features research by faculty, postdoctoral researchers and graduate students
-        from UW–Madison, other universities and industry, spanning optimization, control,
-        machine learning and data science for chemical and biological systems.
-        Seminars are open to all, in person and on Zoom.
-        <a href="{{ site.mailing_list_url }}">Join the mailing list</a> to receive announcements
-        with each talk's abstract and Zoom link.
+        Talks cover optimization, control, machine learning, data science and their applications.
+        Seminars are open to the public, in person and on Zoom.
+        <a href="{{ site.mailing_list_url }}">Join the mailing list</a> to receive announcements with Zoom links.
       </p>
     </div>
 
     <dl class="facts">
       <div><dt>When</dt><dd>{{ site.when }}, every other week<br><span class="muted small">{{ site.when_other }}</span></dd></div>
       <div><dt>Where</dt><dd>{{ site.room }}<br>and on <a href="{{ site.zoom_url }}">Zoom</a></dd></div>
-      <div><dt>Format</dt><dd>45-minute talk followed by 15 minutes of Q&amp;A</dd></div>
+      <div><dt>Format</dt><dd>45-minute talk, 15 minutes of Q&amp;A</dd></div>
     </dl>
   </div>
 </section>

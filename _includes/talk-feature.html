@@ -14,7 +14,7 @@
       <div>
         {%- if tp_tba %}
         <p class="feature-name">Speaker to be announced</p>
-        <p class="muted">Details are posted here and sent to the mailing list about one week before each seminar.</p>
+        <p class="muted">Details will be posted one week before the seminar.</p>
         {%- else %}
         <p class="feature-name">{% if tp.speaker_url and tp.speaker_url != "" %}<a href="{{ tp.speaker_url }}">{{ tp_speaker }}</a>{% else %}{{ tp_speaker }}{% endif %}</p>
         <p class="muted">{{ tp.affiliation }}</p>

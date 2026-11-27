@@ -14,23 +14,15 @@ description: About the Wisc-PSE Seminar Series, its format and organizers.
 
 ## Purpose
 
-The Wisc-PSE Seminar Series brings together the process systems engineering (PSE) community at the University of Wisconsin–Madison. Its aim is to share current research across groups, connect PSE with related fields, and encourage new collaborations within and beyond the university.
-
-Speakers include faculty, postdoctoral researchers and graduate students from UW–Madison, as well as invited researchers from other universities and industry. Topics span the breadth of PSE, including optimization, process control, machine learning, data science, and the modeling and design of chemical and biological systems.
+The Wisc-PSE Seminar Series brings together the process systems engineering community at UW–Madison to share research and start new collaborations. Speakers include faculty, postdocs and graduate students from UW–Madison, other universities and industry.
 
 ## Format
 
-Seminars are held every other Friday, 12:00–1:00 pm CT, in a CBE classroom and on Zoom.
-
-| Part | Time |
-|---|---|
-| Presentation | 45 min |
-| Questions and discussion | 15 min |
-{: .format-table}
+Every other Friday, 12:00–1:00 pm CT, in a CBE classroom and on Zoom: a 45-minute talk followed by 15 minutes of questions.
 
 ## Attending
 
-Seminars are open to all. Attend in person or join on Zoom; the link is listed on each talk page. To receive announcements with abstracts before each seminar, [join the mailing list]({{ site.mailing_list_url }}).
+Seminars are open to the public. [Join the mailing list]({{ site.mailing_list_url }}) to receive announcements with Zoom links.
 
 </div>
 
