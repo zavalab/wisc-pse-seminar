@@ -136,6 +136,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .section-link { font-weight: 600; text-decoration: none; }
 .section-count { color: var(--muted); font-size: var(--step--1); }
 
+/* Elements hidden with the `hidden` attribute stay hidden, even when a class sets display. */
+[hidden] { display: none !important; }
+
 /* Featured next talk */
 .feature {
   display: grid; gap: 1.5rem;
