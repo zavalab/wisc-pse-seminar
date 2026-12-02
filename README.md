@@ -62,6 +62,13 @@ Edit [`_data/people.yml`](_data/people.yml).
 Requires Ruby. Run `bundle install` once, then `bundle exec jekyll serve` and open
 http://localhost:4000.
 
+## Current preview
+Until launch the site is a private repo (`jasonr18/wisc-pse-seminar`) with GitHub Pages on,
+served at https://jiayang.site/wisc-pse-seminar/ and hidden from search engines (`noindex: true`).
+At launch: transfer the repo to the `wisc-pse` organization, rename it `wisc-pse.github.io`,
+make it public, and in `_config.yml` set `url: "https://wisc-pse.github.io"`, `baseurl: ""`
+and `noindex: false`.
+
 ## Publishing (first time)
 1. Create the GitHub organization (e.g. `wisc-pse`) and a public repo named `wisc-pse.github.io`.
 2. Upload the contents of this folder to the repo.

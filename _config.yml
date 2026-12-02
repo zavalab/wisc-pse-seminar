@@ -16,8 +16,14 @@ description: >-
 # Organization site (repo named <org>.github.io):  url: https://<org>.github.io   baseurl: ""
 # Project site (any other repo name):              url: https://<user>.github.io  baseurl: "/<repo-name>"
 # Custom domain:                                   url: https://www.example.com   baseurl: ""
-url: "https://wisc-pse.github.io"
-baseurl: ""
+# Preview (until launch): private repo jasonr18/wisc-pse-seminar, served under jiayang.site.
+# At launch (repo moved to the wisc-pse org as wisc-pse.github.io): set
+#   url: "https://wisc-pse.github.io"   baseurl: ""   noindex: false
+url: "https://jiayang.site"
+baseurl: "/wisc-pse-seminar"
+
+# Keep search engines from listing the site while it is a preview. Set to false at launch.
+noindex: true
 
 # --- Current semester --------------------------------------------------
 # Must match the `semester:` field of talks in _talks/. Shown on the home page.
