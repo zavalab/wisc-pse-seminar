@@ -16,10 +16,9 @@ description: >-
 # Organization site (repo named <org>.github.io):  url: https://<org>.github.io   baseurl: ""
 # Project site (any other repo name):              url: https://<user>.github.io  baseurl: "/<repo-name>"
 # Custom domain:                                   url: https://www.example.com   baseurl: ""
-# Preview (until launch): private repo jasonr18/wisc-pse-seminar, served under jiayang.site.
-# At launch (repo moved to the wisc-pse org as wisc-pse.github.io): set
-#   url: "https://wisc-pse.github.io"   baseurl: ""   noindex: false
-url: "https://jiayang.site"
+# This site: repo zavalab/wisc-pse-seminar (a project site of the Zavalab organization),
+# served at https://zavalab.github.io/wisc-pse-seminar/
+url: "https://zavalab.github.io"
 baseurl: "/wisc-pse-seminar"
 
 # Keep search engines from listing the site while it is a preview. Set to false at launch.

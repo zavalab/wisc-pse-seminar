@@ -62,14 +62,12 @@ Edit [`_data/people.yml`](_data/people.yml).
 Requires Ruby. Run `bundle install` once, then `bundle exec jekyll serve` and open
 http://localhost:4000.
 
-## Current preview
-Until launch the site is a private repo (`jasonr18/wisc-pse-seminar`) with GitHub Pages on,
-served at https://jiayang.site/wisc-pse-seminar/ and hidden from search engines (`noindex: true`).
-At launch: transfer the repo to the `wisc-pse` organization, rename it `wisc-pse.github.io`,
-make it public, and in `_config.yml` set `url: "https://wisc-pse.github.io"`, `baseurl: ""`
-and `noindex: false`.
+## Where the site lives
+The repo is `zavalab/wisc-pse-seminar`, a public repo in the Zavalab GitHub organization, so it
+does not depend on any one person's account. GitHub Pages serves it at
+https://zavalab.github.io/wisc-pse-seminar/ (repo **Settings → Pages**: *Deploy from a branch*,
+`main`, `/ (root)`). To get edit access, ask a Zavalab organization owner to add you to the repo.
 
-## Publishing (first time)
-1. Create the GitHub organization (e.g. `wisc-pse`) and a public repo named `wisc-pse.github.io`.
-2. Upload the contents of this folder to the repo.
-3. Repo **Settings → Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`.
+Until launch the site is hidden from search engines (`noindex: true` in `_config.yml`).
+At launch, set `noindex: false`. If the repo is ever renamed or moved, update `url` and `baseurl`
+in `_config.yml` to match.
